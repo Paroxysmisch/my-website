@@ -799,6 +799,10 @@ a.arrow:hover::after {
 .links-row a.icon-link {
   gap: 9px;
 }
+.links-row a.icon-link .px-icon {
+  width: 19px;
+  height: 19px;
+}
 .links-row a.cta {
   --pxc: var(--accent);
   color: var(--accent);
