@@ -18,7 +18,7 @@
   --yellow: #e8c547;
   --red: #f07178;
 
-  --header-h: 72px;
+  --header-h: 88px;
   --stage-h: 0px;
   --pad: clamp(22px, 5.5vw, 88px);
   --col: min(35rem, 43vw);

@@ -253,17 +253,23 @@ html.scene-on #info {
     pointer-events: auto;
   }
 }
-#hud {
+/* step label + readout share one column under the animation, left-aligned */
+.stage-foot {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 18px;
-  padding: 0 var(--pad);
+  left: calc(47% + 4px);
+  right: calc(var(--pad) + 8px);
+  bottom: 16px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+#hud {
+  position: relative;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.4;
   color: var(--muted);
-  text-align: right;
+  text-align: left;
   display: none;
 }
 html.scene-on #hud {
@@ -931,9 +937,7 @@ a.arrow:hover::after {
 
 /* the animation's current step, shown next to the animation instead of in the text */
 .stage-step {
-  position: absolute;
-  left: calc(47% + 4px);
-  bottom: 46px;
+  position: relative;
   display: none;
   gap: 12px;
   align-items: baseline;
@@ -954,11 +958,13 @@ html.scene-on .stage-step {
   background: color-mix(in srgb, var(--bg) 78%, transparent);
 }
 @media (max-width: 1024px) {
-  .stage-step {
+  .stage-foot {
     left: 14px;
     right: 64px;
     bottom: auto;
     top: calc(var(--header-h) + 12px);
+  }
+  .stage-step {
     font-size: 0.9375rem;
   }
 }
@@ -1448,7 +1454,7 @@ html.bg-on #bg {
 }
 @media (min-width: 1025px) {
   :root {
-    --header-h: 72px;
+    --header-h: 88px;
   }
 }
 .progress-strip {
@@ -1597,4 +1603,42 @@ html.hero-name .brand {
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(6px);
   border-bottom: 1px dashed color-mix(in srgb, var(--line-strong) 60%, transparent);
+}
+
+/* theme toggle inside the mobile menu */
+.menu-theme {
+  display: none;
+  font-size: 0.875rem;
+}
+@media (max-width: 1024px) {
+  .header-tools > .theme-btn {
+    display: none;
+  }
+  .menu-theme {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 0 12px;
+    border: 0;
+    border-top: 1px dashed var(--line-strong);
+    background: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+    text-align: left;
+  }
+  .menu-theme svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+    display: none;
+  }
+  .menu-theme[data-mode="light"] .i-dark,
+  .menu-theme[data-mode="dark"] .i-light {
+    display: block;
+  }
 }

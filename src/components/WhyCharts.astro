@@ -3,12 +3,14 @@
  * "Why this PhD" charts, borrowed from the Glueball talk (github.com/Paroxysmisch/glueball-talk), drawn as pixel
  * charts: every bar is a whole number of square pixels (values are rounded to the pixel grid, never chopped).
  */
-const P = 0.8; // pixel size within its 1×1 cell (the rest is the gap)
+const P = 0.78; // pixel size within its 1×1 cell (the rest is the gap)
 
 interface Cell {
   x: number;
   y: number;
   k: string;
+  /** entrance delay (ms) */
+  d?: number;
 }
 const svgOf = (cells: Cell[], w: number, h: number) => ({ cells, w, h });
 
@@ -22,14 +24,15 @@ const tokens = [
   { y: "2029", v: 74.2 },
   { y: "2030", v: 117.7 },
 ];
-const ROWS = 12;
-const COLW = 4;
+const ROWS = 20;
+const COLW = 7;
 const tMax = Math.max(...tokens.map((t) => t.v));
 const tokCells: Cell[] = [];
 tokens.forEach((t, i) => {
   const n = Math.max(1, Math.round((t.v / tMax) * ROWS));
   for (let r = 0; r < n; r++)
-    for (let c = 0; c < COLW; c++) tokCells.push({ x: i * (COLW + 1) + c, y: ROWS - 1 - r, k: i > 2 ? "acc fut" : "acc" });
+    for (let c = 0; c < COLW; c++)
+      tokCells.push({ x: i * (COLW + 1) + c, y: ROWS - 1 - r, k: i > 2 ? "acc fut" : "acc", d: i * 70 + r * 22 + c * 6 });
 });
 const tok = svgOf(tokCells, tokens.length * (COLW + 1) - 1, ROWS);
 const fmt = (v: number) => (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toString());
@@ -40,37 +43,40 @@ const parts = [
   { k: "node", n: "process node", v: 2.3 },
   { k: "arch", n: "architecture & software", v: 130 / (4.5 * 2.3) },
 ];
-const SW = 40;
+const SW = 56;
 const counts = parts.map((p) => Math.round((Math.log(p.v) / Math.log(130)) * SW));
 const stackCells: Cell[] = [];
 {
   let x = 0;
   parts.forEach((p, i) => {
-    for (let c = 0; c < (counts[i] as number); c++, x++) for (let r = 0; r < 3; r++) stackCells.push({ x, y: r, k: p.k });
+    for (let c = 0; c < (counts[i] as number); c++, x++)
+      for (let r = 0; r < 3; r++) stackCells.push({ x, y: r, k: p.k, d: x * 14 + r * 30 });
   });
 }
 const stack = svgOf(stackCells, SW, 3);
 
-// 3 · GPU launch → FlashAttention at ~70% of peak (years), one pixel per quarter year
+// 3 · GPU launch → FlashAttention at ~70% of peak (years), one pixel column per tenth of a year
 const fa = [
   { gpu: "A100", fa: "FA2", yrs: 3.2 },
   { gpu: "H100", fa: "FA3", yrs: 2.3 },
   { gpu: "B200", fa: "FA4", yrs: 2.0 },
 ];
-const FAW = 14;
-const faRows = fa.map((r) => {
-  const n = Math.round(r.yrs * 4);
-  return { ...r, svg: svgOf(Array.from({ length: n }, (_, x) => ({ x, y: 0, k: "peer" })), FAW, 1) };
+const FAW = 36;
+const faRows = fa.map((r, ri) => {
+  const n = Math.round(r.yrs * 10);
+  const cells: Cell[] = [];
+  for (let x = 0; x < n; x++) for (let y = 0; y < 3; y++) cells.push({ x, y, k: "peer", d: ri * 160 + x * 22 + y * 20 });
+  return { ...r, svg: svgOf(cells, FAW, 3) };
 });
 ---
 <div class="why-charts">
-  <figure class="wc">
+  <figure class="wc rv">
     <figcaption>
       <span class="wc-t">AI compute demand is exploding</span>
       <span class="wc-s">AI tokens processed per month, worldwide (quadrillions)</span>
     </figcaption>
     <svg class="px-chart" viewBox={`0 0 ${tok.w} ${tok.h}`} role="img" aria-label={`AI tokens per month: ${tokens.map((t) => `${t.y} ${fmt(t.v)} quadrillion`).join(", ")}`}>
-      {tok.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} />)}
+      {tok.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} style={`--d:${c.d ?? 0}ms`} />)}
     </svg>
     <div class="px-axis" style={`--n:${tokens.length};--u:${100 / tok.w}%`} aria-hidden="true">
       {tokens.map((t) => <span><b>{fmt(t.v)}</b>{t.y}</span>)}
@@ -78,13 +84,13 @@ const faRows = fa.map((r) => {
     <p class="src">Goldman Sachs Research (2026)</p>
   </figure>
 
-  <figure class="wc">
+  <figure class="wc rv">
     <figcaption>
       <span class="wc-t">Architecture must deliver the rest</span>
       <span class="wc-s">×130 more AI compute by 2030, by where it can come from</span>
     </figcaption>
     <svg class="px-chart" viewBox={`0 0 ${stack.w} ${stack.h}`} role="img" aria-label="130 times more compute: about 4.5 times from more power, 2.3 times from process nodes, and 13 times that must come from architecture and software.">
-      {stack.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} />)}
+      {stack.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} style={`--d:${c.d ?? 0}ms`} />)}
     </svg>
     <ul class="legend">
       {parts.map((p) => (
@@ -94,7 +100,7 @@ const faRows = fa.map((r) => {
     <p class="src">AI 2027 compute forecast · IEA (2026) · TSMC roadmaps</p>
   </figure>
 
-  <figure class="wc">
+  <figure class="wc rv">
     <figcaption>
       <span class="wc-t">Software takes years to catch up</span>
       <span class="wc-s">GPU launch → FlashAttention reaching ~70% of peak</span>
@@ -104,7 +110,7 @@ const faRows = fa.map((r) => {
         <li>
           <span class="gpu">{r.gpu}</span>
           <svg class="px-chart" viewBox={`0 0 ${r.svg.w} ${r.svg.h}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
-            {r.svg.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} />)}
+            {r.svg.cells.map((c) => <rect class={c.k} x={c.x} y={c.y} width={P} height={P} style={`--d:${c.d ?? 0}ms`} />)}
           </svg>
           <span class="yrs">{r.yrs.toFixed(1)} yrs</span>
         </li>
@@ -224,8 +230,26 @@ const faRows = fa.map((r) => {
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
-  .rows .px-chart {
-    max-height: 22px;
+  /* pixels pop in (staggered) whenever a chart comes on screen, and out again when it leaves */
+  .px-chart :global(rect) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .wc .px-chart :global(rect) {
+      opacity: 0;
+      transform: scale(0.2);
+      transition:
+        opacity 0.2s ease-in,
+        transform 0.2s ease-in;
+    }
+    :global(html.js) .wc:global(.in) .px-chart :global(rect) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.3s ease-out var(--d),
+        transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d);
+    }
   }
   .rows .yrs {
     color: var(--muted);

@@ -1,0 +1,13 @@
+import puppeteer from "puppeteer-core";
+const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+await page.goto("http://localhost:4322/?theme=dark", { waitUntil: "load" });
+await new Promise((r) => setTimeout(r, 800));
+const st = () => page.evaluate(() => `theme=${document.documentElement.dataset.theme} headerBtnVisible=${getComputedStyle(document.getElementById("theme-btn")!).display !== "none"} label=${document.querySelector(".menu-theme-label")!.textContent}`);
+console.log(await st());
+await page.tap(".menu-mobile summary"); await new Promise((r) => setTimeout(r, 300));
+await page.tap(".menu-theme"); await new Promise((r) => setTimeout(r, 300));
+console.log(await st());
+const hud = await page.evaluate(() => 0);
+await browser.close();

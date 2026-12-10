@@ -39,11 +39,11 @@ const url = (v: string) => (v.startsWith("/") ? `${base}${v}` : v);
 const social = [
   profile.links.github && { label: "GitHub", href: profile.links.github, icon: "github" as const },
   profile.links.linkedin && { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" as const },
-].filter(Boolean) as { label: string; href: string; icon: "github" | "linkedin" }[];
+  profile.links.cv && { label: "CV", href: url(profile.links.cv), icon: "cv" as const },
+].filter(Boolean) as { label: string; href: string; icon: "github" | "linkedin" | "cv" }[];
 const extraLinks = Object.entries({
   "Google Scholar": profile.links.scholar,
   ORCID: profile.links.orcid,
-  "CV (PDF)": profile.links.cv,
 }).filter(([, v]) => v).map(([k, v]) => [k, url(v as string)]) as [string, string][];
 const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
 ---
@@ -65,7 +65,7 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
       <span class="train" aria-hidden="true"></span>
     </nav>
     <div class="header-tools">
-    <button type="button" id="theme-btn" class="theme-btn" data-mode="dark" aria-label="Switch theme">
+    <button type="button" id="theme-btn" class="theme-btn" data-theme-toggle data-mode="dark" aria-label="Switch theme">
       <svg class="i-light" viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v1h-2zM1 1h1v1h-1zM8 1h1v1h-1zM3 2h4v1h-4zM2 3h6v1h-6zM0 4h1v1h-1zM2 4h6v1h-6zM9 4h1v1h-1zM0 5h1v1h-1zM2 5h6v1h-6zM9 5h1v1h-1zM2 6h6v1h-6zM3 7h4v1h-4zM1 8h1v1h-1zM8 8h1v1h-1zM4 9h2v1h-2z"/></svg>
       <svg class="i-dark" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 0h3v1h-3zM2 1h3v1h-3zM1 2h3v1h-3zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM1 6h5v1h-5zM8 6h1v1h-1zM1 7h8v1h-8zM2 8h6v1h-6zM4 9h2v1h-2z"/></svg>
     </button>
@@ -73,6 +73,11 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
       <summary aria-label="Menu">menu</summary>
       <nav aria-label="Sections (mobile)">
         {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        <button type="button" class="menu-theme" data-theme-toggle data-mode="dark">
+          <svg class="i-light" viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v1h-2zM1 1h1v1h-1zM8 1h1v1h-1zM3 2h4v1h-4zM2 3h6v1h-6zM0 4h1v1h-1zM2 4h6v1h-6zM9 4h1v1h-1zM0 5h1v1h-1zM2 5h6v1h-6zM9 5h1v1h-1zM2 6h6v1h-6zM3 7h4v1h-4zM1 8h1v1h-1zM8 8h1v1h-1zM4 9h2v1h-2z"/></svg>
+          <svg class="i-dark" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 0h3v1h-3zM2 1h3v1h-3zM1 2h3v1h-3zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM1 6h5v1h-5zM8 6h1v1h-1zM1 7h8v1h-8zM2 8h6v1h-6zM4 9h2v1h-2z"/></svg>
+          <span class="menu-theme-label">light theme</span>
+        </button>
       </nav>
     </details>
     </div>
@@ -86,8 +91,10 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
     <canvas id="scene"></canvas>
     <div class="scrim"></div>
     <div class="labels"></div>
-    <p id="stage-step" class="stage-step"></p>
-    <div id="hud"></div>
+    <div class="stage-foot">
+      <p id="stage-step" class="stage-step"></p>
+      <div id="hud"></div>
+    </div>
   </div>
   <div id="info">
     <button type="button" id="info-btn" aria-expanded="false" aria-controls="beat" aria-label="About this animation">i</button>
@@ -128,7 +135,7 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
         <div class="prose">
           <p class="rv">{why[0]}</p>
         </div>
-        <div class="rv"><WhyCharts /></div>
+        <WhyCharts />
         <div class="prose">
           {why.slice(1).map((p) => <p class="rv">{p}</p>)}
         </div>

@@ -1,7 +1,7 @@
 ---
 /** Pixel-art icons drawn on a grid ('#' = filled). */
 interface Props {
-  name: "github" | "linkedin" | "copy" | "mail" | "down";
+  name: "github" | "linkedin" | "copy" | "mail" | "down" | "cv";
 }
 const GRIDS: Record<Props["name"], string[]> = {
   github: [
@@ -31,6 +31,19 @@ const GRIDS: Record<Props["name"], string[]> = {
     "##..#..###.###",
     "##############",
     ".############.",
+  ],
+  cv: [
+    "#######...",
+    "#.....##..",
+    "#.....#.#.",
+    "#.....####",
+    "#.##.....#",
+    "#........#",
+    "#.#####..#",
+    "#........#",
+    "#.####...#",
+    "#........#",
+    "##########",
   ],
   copy: [
     "..#######.",

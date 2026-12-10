@@ -26,7 +26,7 @@ if (reduce || !("IntersectionObserver" in window)) {
   const make = () => {
     io?.disconnect();
     // phones: text takes over the whole screen (under the header), so it only leaves at the very top
-    const top = phone.matches ? "-64px" : "-84px"; // below the fixed header
+    const top = phone.matches ? "-64px" : "-100px"; // below the fixed header
     io = new IntersectionObserver(onEntries, { rootMargin: `${top} 0px -7% 0px` });
     for (const el of items) io.observe(el);
   };
