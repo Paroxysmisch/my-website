@@ -12,7 +12,6 @@ const projects = (await getCollection("projects")).sort((a, b) => (b.data.year ?
 
 const paras = (md: string) => md.trim().split(/\n\s*\n/);
 const why = paras(profile.whyMarkdown);
-const background = paras(profile.backgroundMarkdown);
 
 const railItems = [
   ["hero", "Intro"],
@@ -138,15 +137,6 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
           <li style="--c: var(--peer)"><strong>Compiler infrastructure</strong><span>for new hardware features</span></li>
           <li style="--c: var(--accent)"><span class="k">hardware</span><strong>Hardware design</strong><span>learned performance models &amp; DSE</span></li>
         </ol>
-        <h3 class="sub-h rv">Background</h3>
-        <div class="prose">
-          {background.map((p) => <p class="rv">{p}</p>)}
-        </div>
-        {profile.skills.length > 0 && (
-          <ul class="chips rv" aria-label="Skills">
-            {profile.skills.map((t, i) => <li style={`--c: var(${chipColors[i % chipColors.length]})`}>{t}</li>)}
-          </ul>
-        )}
         <dl class="facts rv">
           <div><dt>Group</dt><dd>{profile.affiliation}</dd></div>
           {profile.supervisor && <div><dt>Supervisor</dt><dd>{profile.supervisor}</dd></div>}

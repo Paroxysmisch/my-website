@@ -129,19 +129,32 @@ if (!reduce) {
           phoneSnap(dy, from);
           return;
         }
+        // Desktop: direction-aware snapping only at section boundaries. Scrolling within a long section never
+        // snaps back to its title; snapping only happens when you arrive at (or just pass) a section start.
+        if (Math.abs(dy) < 40) return;
+        const y = scrollY;
         const ts = tops();
         const max = document.documentElement.scrollHeight - innerHeight;
-        let idx = 0;
-        ts.forEach((y, k) => {
-          if (Math.abs(y - scrollY) < Math.abs((ts[idx] as number) - scrollY)) idx = k;
-        });
+        const near = innerHeight * 0.3;
+        let idx = -1;
+        if (dy > 0) {
+          // just passed a section start on the way down → land on it
+          const crossed = ts.findLastIndex((t) => t > from + 8 && t <= y);
+          if (crossed >= 0 && y - (ts[crossed] as number) < innerHeight * 0.45) idx = crossed;
+          // or the next section's title is already near the top of the screen → go to it
+          const next = ts.findIndex((t) => t > y + 8);
+          if (idx < 0 && next >= 0 && (ts[next] as number) - y < near) idx = next;
+        } else {
+          // scrolling back up and reaching the top area of a section → settle on its title
+          const above = ts.findLastIndex((t) => t <= y);
+          if (above >= 0 && y - (ts[above] as number) < near && (ts[above] as number) < from)
+            idx = above;
+        }
+        if (idx < 0) return;
         const target = Math.min(ts[idx] as number, max);
-        const d = Math.abs(target - scrollY);
-        const fast = Math.abs(dy) > innerHeight * 0.2 && peak > 1.0; // a flick
-        const magnet = d <= innerHeight * 0.24; // resting near a section top
-        if (d < 8 || (!fast && !magnet) || (fast && d > innerHeight * 0.95)) return;
+        if (Math.abs(target - y) < 8) return;
         glide(target, idx, true);
-      }, 100);
+      }, 140);
     },
     { passive: true },
   );

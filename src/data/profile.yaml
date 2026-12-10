@@ -11,19 +11,6 @@ whyMarkdown: |
   More power and better process nodes alone can't keep up. Power infrastructure takes years to build and racks are hitting their thermal limits, so most of the gap has to come from radically more specialised architecture: Tensor Cores, low-precision arithmetic, asynchronous data movement. But every new hardware generation makes the software harder to write, and it typically takes human experts years to make full use of it, by which time the next generation has arrived.
 
   My PhD asks how far AI systems themselves can close that gap. I'm working on automating machine learning systems development across the software–hardware spectrum: agents that optimise GPU kernels while formally verifying they are correct, agents that build compilers for emerging hardware, and learned performance models that make hardware design-space exploration fast.
-backgroundMarkdown: |
-  Before the PhD I deployed and ran large Slurm/Kubernetes GPU data-centres for leading ML labs at Fluidstack, built high-performance data pipelines at Ab Initio, researched length generalisation in Transformers at Google DeepMind, and worked on a C++20 speech-recognition engine at Speechmatics.
-
-  At Cambridge I supervise the Advanced and Introduction to Computer Architecture courses and demonstrate in the ECAD labs.
-skills:
-  - GPU kernels · Gluon · CUDA
-  - LLM agents
-  - Formal verification · Z3
-  - Computer architecture
-  - C++20
-  - Slurm · Kubernetes
-  - Geometric deep learning
-  - Reinforcement learning
 email: "yashshah00@outlook.com"
 emailAlt: "ys562@cam.ac.uk"
 links:

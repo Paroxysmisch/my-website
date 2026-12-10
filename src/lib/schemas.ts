@@ -12,9 +12,6 @@ export const profileSchema = z.object({
   tagline: z.string(),
   /** "why this PhD" paragraphs (the About section; the charts sit between the first and second paragraph) */
   whyMarkdown: z.string(),
-  /** short background paragraphs (experience, teaching) */
-  backgroundMarkdown: z.string(),
-  skills: z.array(z.string()).default([]),
   email: z.email(),
   emailAlt: z.email().optional(),
   links: z.object({

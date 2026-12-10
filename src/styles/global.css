@@ -847,63 +847,47 @@ a.arrow:hover::after {
   margin-bottom: 6px;
 }
 
-/* about: the software–hardware spectrum */
+/* about: the software–hardware spectrum, always a vertical stack from software (top) to hardware (bottom) */
 .spectrum {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  counter-reset: s;
+  padding: 28px 0 28px;
+  position: relative;
 }
 .spectrum li {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: 4px;
-  padding: 12px 12px 12px;
+  gap: 2px;
+  padding: 12px 14px;
   margin: 2px;
   background: color-mix(in srgb, var(--c) 8%, var(--bg-2));
   box-shadow:
-    0 -2px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    0 -2px 0 0 color-mix(in srgb, var(--c) 35%, transparent),
     0 2px 0 0 color-mix(in srgb, var(--c) 35%, transparent),
-    -2px 0 0 0 color-mix(in srgb, var(--c) 35%, transparent),
     2px 0 0 0 color-mix(in srgb, var(--c) 35%, transparent);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 .spectrum strong {
   font-family: var(--font-pixel);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text);
 }
 .spectrum .k {
   position: absolute;
-  top: -26px;
+  left: 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--c);
 }
-.spectrum li:last-child .k {
-  right: 4px;
-}
 .spectrum li:first-child .k {
-  left: 4px;
+  top: -30px;
 }
-.spectrum li:first-child {
-  margin-top: 28px;
-}
-.spectrum li + li:not(:last-child)::before,
-.spectrum li:last-child::before {
-  content: "›";
-  position: absolute;
-  left: -12px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-pixel);
-  color: var(--faint);
-}
-.spectrum li:nth-child(n + 2) {
-  margin-top: 28px;
+.spectrum li:last-child .k {
+  top: auto;
+  bottom: -30px;
 }
 .sub-h {
   font-family: var(--font-pixel);
@@ -994,27 +978,7 @@ html.scene-on .stage-step {
   .role {
     grid-template-columns: 1fr;
   }
-  .spectrum {
-    grid-template-columns: 1fr;
-  }
-  .spectrum li,
-  .spectrum li:nth-child(n + 2) {
-    margin-top: 2px;
-  }
-  .spectrum li:first-child {
-    margin-top: 28px;
-  }
-  .spectrum li::before {
-    display: none;
-  }
-  .spectrum li:last-child .k {
-    top: auto;
-    bottom: -26px;
-    right: 4px;
-  }
-  .spectrum li:last-child {
-    margin-bottom: 26px;
-  }
+
 }
 
 /* ───────────── text pop + fade (in AND out, every time; see src/scripts/reveal.ts) ───────────── */
