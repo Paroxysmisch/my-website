@@ -31,7 +31,7 @@ for (const theme of THEMES)
       await page.goto(`${base}?tau=${tau}&theme=${theme}`, { waitUntil: "load" });
       await page.addStyleTag({
         content:
-          "main,header,.site-footer,#hud,#beat,.scene-label,.skip-link{visibility:hidden!important}",
+          "main,header,.site-footer,#hud,#beat,.scene-label,.skip-link,.stage-step,#pager,#info{visibility:hidden!important}",
       });
       await page.waitForFunction(() => document.documentElement.classList.contains("scene-on"), {
         timeout: 30000,

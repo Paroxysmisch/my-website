@@ -23,6 +23,10 @@ export interface Pub {
   authors: string[];
   pdf?: string;
   code?: string;
+  talk?: string;
+  /** e.g. "under review" / "accepted" */
+  status?: string;
+  summary?: string;
   topics: string[];
   bibtex: string;
 }
@@ -35,7 +39,8 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : undefined);
 export function loadPubs(): Pub[] {
   init();
   const file = resolve(process.cwd(), "src/data/pubs.bib");
-  const lib = parse(readFileSync(file, "utf8"));
+  // english: [] keeps titles exactly as written (no automatic sentence-casing)
+  const lib = parse(readFileSync(file, "utf8"), { english: [] });
   if (lib.errors.length) {
     throw new Error(`Invalid src/data/pubs.bib:\n${lib.errors.map((e) => e.error).join("\n")}`);
   }
@@ -56,6 +61,9 @@ export function loadPubs(): Pub[] {
         venue: str(f.venue_short) ?? str(f.booktitle) ?? str(f.journal) ?? "",
         pdf: str(f.pdf),
         code: str(f.code),
+        talk: str(f.talk),
+        status: str(f.status),
+        summary: str(f.summary),
         topics: (str(f.topics) ?? "")
           .split(",")
           .map((t) => t.trim())

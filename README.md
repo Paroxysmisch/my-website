@@ -55,17 +55,16 @@ bun run posters    # re-render the chapter posters from the live scene (needs a 
 
 | What | Where |
 |---|---|
-| Name, title, affiliation, advisor, bio, links, email | `src/data/profile.yaml` |
-| Education | `src/content/education.yaml` (+ `interests` in `profile.yaml`) |
-| Publications (feed Research counts; no own section) | `src/data/pubs.bib` |
-| Research themes | `src/content/research.yaml` (meter = related papers + projects) |
-| Projects | `src/content/projects/*.md` |
-| Experience | `src/content/experience.yaml` (education lives in `education.yaml`) |
-| News / talks / awards | `src/content/news.yaml` |
-| Fallback citation stats | `src/data/stats.json` (set `openalexAuthorId` in `profile.yaml` for live OpenAlex stats at build time) |
-| CV | put `cv.pdf` in `public/` |
+| Name, tagline, About text (`whyMarkdown`, `backgroundMarkdown`), skills, interests, emails, GitHub/LinkedIn | `src/data/profile.yaml` |
+| About charts (compute demand, where the ×130 comes from, FlashAttention lag; data from the Glueball talk) | `src/components/WhyCharts.astro` |
+| Research (papers) | `src/data/pubs.bib` (custom fields: `venue_short`, `status`, `summary`, `pdf`, `talk`, `code`; titles are kept exactly as written) |
+| Other projects | `src/content/projects/*.md` |
+| Education | `src/content/education.yaml` (`grade` is shown under the dates) |
+| Experience | `src/content/experience.yaml` (company first, role below) |
+| News, talks & awards (undated, `label` chip) | `src/content/news.yaml` |
+| Pixel icons (GitHub, LinkedIn, mail, copy) | `src/components/PixelIcon.astro` |
 
-The build fails with a clear message on invalid content or broken references.
+The build fails with a clear message on invalid content. The animation's current step ("03 / 08 · Mapping onto the die") is shown next to the animation, not in the text.
 
 ## Scene internals (`src/scene/`)
 

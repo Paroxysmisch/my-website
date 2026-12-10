@@ -1,9 +1,8 @@
-# start/end: YYYY or YYYY-MM; end omitted = ongoing.
+# start/end: YYYY or YYYY-MM; end omitted = present.
 - degree: "PhD, Computer Science"
   org: "University of Cambridge"
   start: "2026"
-  end: "2030"
-  description: "Part of the Computer Architecture group. Currently working on using agents to optimise GPU kernels."
+  description: "Computer Architecture group, supervised by Timothy M. Jones. Automating machine learning systems development across the software–hardware spectrum."
 - degree: "MEng, Computer Science"
   org: "University of Cambridge"
   start: "2024"
@@ -15,9 +14,8 @@
   start: "2020"
   end: "2023"
   grade: "1st Class"
-  description: "First-class honours in Computer Science."
 - degree: "Secondary education"
   org: "Queen Elizabeth's School"
   start: "2013"
   end: "2020"
-  description: "A-levels: A*, A*, A*, A*. AS-levels: A, A, A, A, A."
+  grade: "A-level: A*, A*, A*, A* · AS-level: A, A, A, A, A"

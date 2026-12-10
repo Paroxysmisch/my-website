@@ -1,54 +1,22 @@
-% PLACEHOLDER ENTRIES — not real publications. Replace with your own.
-% Custom fields: pdf, code, venue_short, topics (comma-separated research theme ids)
+% Custom fields: pdf, code, talk, venue_short, status, summary.
 
-@inproceedings{placeholder2025a,
-  title        = {Placeholder Paper A: A Compiler Framework for Tensor Accelerators},
-  author       = {Yash Shah and Coauthor One and Coauthor Two},
-  year         = {2025},
-  booktitle    = {Proceedings of [Placeholder Venue A]},
-  venue_short  = {[VENUE-A]'25},
-  pdf          = {https://example.com/placeholder-a.pdf},
-  code         = {https://github.com/example/placeholder-a},
-  topics       = {accel-software}
+@inproceedings{shah2027glueball,
+  title        = {Glueball: Agentic Generation and Verification of Hardware-Aware Gluon Kernels},
+  year         = {2027},
+  booktitle    = {International Conference on Learning Representations (ICLR)},
+  venue_short  = {ICLR 2027},
+  status       = {under review},
+  pdf          = {https://openreview.net/pdf?id=4Lpg8unVZd},
+  talk         = {https://paroxysmisch.github.io/glueball-talk/1},
+  summary      = {Glueball is the first system to equip LLM agents with theorem-proving tools while they generate and optimise GPU kernels. It targets Gluon, a tile-level language in the Triton ecosystem with direct access to modern GPU hardware, and combines symbolic execution, hardware-specific Z3 models of GPU semantics and counterexample-driven verification. This catches subtle bugs, such as asynchronous data races, that numerical tests miss, while agents evolve kernels for end-to-end performance competitive with already performant Triton baselines.}
 }
 
-@inproceedings{placeholder2025b,
-  title        = {Placeholder Paper B: Learning to Search Accelerator Design Spaces},
-  author       = {Coauthor One and Yash Shah and Advisor Name},
-  year         = {2025},
-  booktitle    = {Proceedings of [Placeholder Venue B]},
-  venue_short  = {[VENUE-B]'25},
-  pdf          = {https://example.com/placeholder-b.pdf},
-  topics       = {ml-design}
-}
-
-@inproceedings{placeholder2024a,
-  title        = {Placeholder Paper C: Performance Modelling of GPU Tensor Pipelines},
-  author       = {Yash Shah and Coauthor Two},
-  year         = {2024},
-  booktitle    = {Proceedings of [Placeholder Venue C]},
-  venue_short  = {[VENUE-C]'24},
-  pdf          = {https://example.com/placeholder-c.pdf},
-  code         = {https://github.com/example/placeholder-c},
-  topics       = {gpu-arch,accel-software}
-}
-
-@article{placeholder2023a,
-  title        = {Placeholder Paper D: Surrogate Models for Accelerator Cost Estimation},
-  author       = {Coauthor Three and Yash Shah},
-  year         = {2023},
-  journal      = {[Placeholder Journal D]},
-  venue_short  = {[JOURNAL-D]'23},
-  pdf          = {https://example.com/placeholder-d.pdf},
-  topics       = {ml-design,gpu-arch}
-}
-
-@inproceedings{placeholder2022a,
-  title        = {Placeholder Paper E: A Study of Memory Hierarchies in Throughput Processors},
-  author       = {Yash Shah and Advisor Name},
-  year         = {2022},
-  booktitle    = {Proceedings of [Placeholder Venue E]},
-  venue_short  = {[VENUE-E]'22},
-  pdf          = {https://example.com/placeholder-e.pdf},
-  topics       = {gpu-arch}
+@inproceedings{aro2026,
+  title        = {ARO: Aligned Representation learning for multi-Omics data},
+  year         = {2026},
+  booktitle    = {ICML 2026 Workshop on Foundation Models for the Life Sciences (FM4LS)},
+  venue_short  = {ICML 2026 · FM4LS Workshop},
+  status       = {accepted},
+  pdf          = {https://openreview.net/pdf?id=fphATMAzi4},
+  summary      = {ARO is an autoencoder-based framework that learns shared representations across transcriptomic, proteomic and metabolomic data, supporting the reconstruction of missing and unpaired modalities in multi-omics cancer data. A collaboration with students from another group.}
 }

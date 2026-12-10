@@ -1,28 +1,42 @@
 ---
+import PixelIcon from "./PixelIcon.astro";
+
 interface Props {
   text: string;
   label: string;
 }
 const { text, label } = Astro.props;
 ---
-<button type="button" class="btn" data-copy={text} hidden>{label}</button>
+<button type="button" class="btn copy-btn" data-copy={text} aria-label={`Copy ${text}`} hidden>
+  <PixelIcon name="copy" /><span class="copy-label">{label}</span>
+</button>
 <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 <script>
   for (const btn of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
     btn.hidden = false;
+    const label = btn.querySelector(".copy-label") as HTMLElement;
+    const original = label.textContent;
     btn.addEventListener("click", async () => {
       const status = btn.nextElementSibling as HTMLElement | null;
-      const original = btn.textContent;
+      const text = btn.dataset.copy ?? "";
       try {
-        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-        btn.textContent = "Copied";
-        if (status) status.textContent = "Copied to clipboard";
+        await navigator.clipboard.writeText(text);
       } catch {
-        btn.textContent = "Copy failed";
+        // fallback for browsers without the async clipboard API
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
       }
+      label.textContent = "copied";
+      btn.classList.add("done");
+      if (status) status.textContent = `${text} copied to clipboard`;
       setTimeout(() => {
-        btn.textContent = original;
-      }, 1800);
+        label.textContent = original;
+        btn.classList.remove("done");
+      }, 1600);
     });
   }
 </script>

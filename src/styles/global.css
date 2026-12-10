@@ -681,64 +681,298 @@ a.arrow:hover::after {
   color: var(--accent);
 }
 
-/* experience */
+/* experience + education timeline: dates (and grade) on the left; org/degree, role, description on the right */
 .role {
   display: grid;
   grid-template-columns: 11.2rem 1fr;
-  gap: 4px 20px;
-  padding: 22px 0;
+  gap: 6px 22px;
+  padding: 24px 0;
   border-top: 1px dashed var(--line-strong);
 }
 .role:last-child {
   border-bottom: 1px dashed var(--line-strong);
+}
+.role .side {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding-top: 6px;
 }
 .role .when {
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--muted);
-  padding-top: 5px;
 }
-.role .org {
+.role .grade {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.role .main {
+  display: grid;
+  gap: 2px;
+}
+.role h3 {
+  font-size: 1.3rem;
+}
+.role .sub {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   color: var(--muted);
 }
-.role p {
-  grid-column: 2;
-  color: color-mix(in srgb, var(--text) 75%, transparent);
+.role .desc {
+  margin-top: 8px;
+  color: color-mix(in srgb, var(--text) 78%, transparent);
   font-size: 0.975rem;
 }
-.role .lane {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--muted);
-  grid-column: 1;
-  grid-row: 2;
-}
 
-/* news */
+/* news: chip + text */
 .news li {
   display: grid;
-  grid-template-columns: 7.6rem 1fr;
-  gap: 4px 20px;
-  padding: 14px 0;
+  grid-template-columns: 6.6rem 1fr;
+  gap: 6px 20px;
+  align-items: baseline;
+  padding: 16px 0;
   border-top: 1px dashed var(--line-strong);
 }
 .news li:last-child {
   border-bottom: 1px dashed var(--line-strong);
 }
-.news time {
+.news-chip {
+  justify-self: start;
+  font-family: var(--font-pixel);
+  font-size: 0.875rem;
+  line-height: 1;
+  padding: 5px 9px;
+  margin: 2px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--bg-2));
+  box-shadow:
+    0 -2px 0 0 color-mix(in srgb, var(--c) 55%, transparent),
+    0 2px 0 0 color-mix(in srgb, var(--c) 55%, transparent),
+    -2px 0 0 0 color-mix(in srgb, var(--c) 55%, transparent),
+    2px 0 0 0 color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+/* contact: both emails equally large, each with its own copy button */
+.contact-lead {
+  color: var(--muted);
+}
+.emails {
+  display: grid;
+  gap: 14px;
+}
+.emails li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.mail {
+  font-size: clamp(1.3rem, 5.2vw, 2.1rem);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  word-break: break-all;
+  text-decoration-thickness: 2px;
+}
+.copy-btn {
+  gap: 8px;
+}
+.copy-btn .px-icon {
+  width: 14px;
+  height: 14px;
+}
+.copy-btn.done {
+  --h: var(--ok);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* pixel icons inside buttons */
+.px-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.links-row a.icon-link {
+  gap: 9px;
+}
+.links-row a.cta {
+  --pxc: var(--accent);
+  color: var(--accent);
+}
+
+/* chips (skills, interests) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 12px;
+  padding: 2px;
+}
+.chips li {
+  font-family: var(--font-pixel);
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 7px 11px;
+  margin: 2px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--c) 9%, var(--bg-2));
+  box-shadow:
+    0 -2px 0 0 color-mix(in srgb, var(--c) 60%, transparent),
+    0 2px 0 0 color-mix(in srgb, var(--c) 60%, transparent),
+    -2px 0 0 0 color-mix(in srgb, var(--c) 60%, transparent),
+    2px 0 0 0 color-mix(in srgb, var(--c) 60%, transparent);
+  position: relative;
+  padding-left: 22px;
+}
+.chips li::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--c);
+}
+.interests {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* about: the software–hardware spectrum */
+.spectrum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  counter-reset: s;
+}
+.spectrum li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 12px 12px;
+  margin: 2px;
+  background: color-mix(in srgb, var(--c) 8%, var(--bg-2));
+  box-shadow:
+    0 -2px 0 0 var(--c),
+    0 2px 0 0 color-mix(in srgb, var(--c) 35%, transparent),
+    -2px 0 0 0 color-mix(in srgb, var(--c) 35%, transparent),
+    2px 0 0 0 color-mix(in srgb, var(--c) 35%, transparent);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.spectrum strong {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.spectrum .k {
+  position: absolute;
+  top: -26px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--c);
+}
+.spectrum li:last-child .k {
+  right: 4px;
+}
+.spectrum li:first-child .k {
+  left: 4px;
+}
+.spectrum li:first-child {
+  margin-top: 28px;
+}
+.spectrum li + li:not(:last-child)::before,
+.spectrum li:last-child::before {
+  content: "›";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-pixel);
+  color: var(--faint);
+}
+.spectrum li:nth-child(n + 2) {
+  margin-top: 28px;
+}
+.sub-h {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* research papers */
+.venue-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.venue-chip {
+  font-family: var(--font-pixel);
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 6px 10px;
+  margin: 2px;
+  color: var(--b);
+  background: color-mix(in srgb, var(--b) 10%, var(--bg-2));
+  box-shadow:
+    0 -2px 0 0 color-mix(in srgb, var(--b) 55%, transparent),
+    0 2px 0 0 color-mix(in srgb, var(--b) 55%, transparent),
+    -2px 0 0 0 color-mix(in srgb, var(--b) 55%, transparent),
+    2px 0 0 0 color-mix(in srgb, var(--b) 55%, transparent);
+}
+.status {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--muted);
-  padding-top: 3px;
+}
+.status.accepted {
+  color: var(--ok);
+}
+.paper h3 {
+  font-size: 1.35rem;
 }
 
-/* contact */
-.mail {
-  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  word-break: break-word;
+/* the animation's current step, shown next to the animation instead of in the text */
+.stage-step {
+  position: absolute;
+  left: calc(47% + 4px);
+  bottom: 46px;
+  display: none;
+  gap: 12px;
+  align-items: baseline;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  color: var(--text);
+  max-width: none;
+}
+html.scene-on .stage-step {
+  display: flex;
+}
+.stage-step .n {
+  color: var(--accent);
+}
+.stage-step {
+  padding: 4px 8px;
+  margin-left: -8px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+@media (max-width: 1024px) {
+  .stage-step {
+    left: 14px;
+    right: 64px;
+    bottom: auto;
+    top: calc(var(--header-h) + 12px);
+    font-size: 0.9375rem;
+  }
 }
 
 .site-footer {
@@ -756,16 +990,26 @@ a.arrow:hover::after {
   .role {
     grid-template-columns: 1fr;
   }
-  .role p,
-  .role .lane {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .chart li {
-    grid-template-columns: 5rem 1fr 3.6rem;
-  }
-  .pub {
+  .spectrum {
     grid-template-columns: 1fr;
+  }
+  .spectrum li,
+  .spectrum li:nth-child(n + 2) {
+    margin-top: 2px;
+  }
+  .spectrum li:first-child {
+    margin-top: 28px;
+  }
+  .spectrum li::before {
+    display: none;
+  }
+  .spectrum li:last-child .k {
+    top: auto;
+    bottom: -26px;
+    right: 4px;
+  }
+  .spectrum li:last-child {
+    margin-bottom: 26px;
   }
 }
 
@@ -1095,12 +1339,7 @@ html.bg-on #bg {
   align-items: center;
 }
 
-.news .when-label {
-  font-family: var(--font-pixel);
-  font-size: 0.95rem;
-  color: var(--accent);
-  padding-top: 2px;
-}
+
 
 
 /* ═════════════ railway-line section nav + progress ═════════════ */
@@ -1329,8 +1568,7 @@ html.bg-on #bg {
     color: var(--accent);
   }
   .pager a[aria-disabled="true"] {
-    opacity: 0.35;
-    pointer-events: none;
+    visibility: hidden;
   }
   .pager svg {
     width: 16px;
@@ -1361,4 +1599,34 @@ html.hero-name .brand {
   opacity: 0;
   transform: translateY(-8px);
   visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  /* each email stays on one line with an icon-only copy button */
+  .emails li {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .copy-btn {
+    padding: 0 14px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .copy-btn .copy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mail {
+    font-size: clamp(1.15rem, 5.4vw, 1.6rem);
+  }
+}
+
+/* the header is solid so text scrolling under the railway line never shows through */
+.site-header {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px dashed color-mix(in srgb, var(--line-strong) 60%, transparent);
 }

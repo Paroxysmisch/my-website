@@ -17,7 +17,7 @@ const projects = defineCollection({
     year: z.number().int().optional(),
     /** e.g. "MEng dissertation" — shown instead of the year when the year isn't known */
     context: z.string().optional(),
-    tags: z.array(z.string()),
+    tags: z.array(z.string()).default([]),
     links: z.object({
       paper: z.string().optional(),
       code: z.string().optional(),

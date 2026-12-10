@@ -8,6 +8,7 @@ import { createSelectedTile } from "./actors/tiles";
 import { beatAt } from "./beats";
 import { setPolygon } from "./bgmask";
 import { createCameraRig } from "./camera";
+import { chapters } from "./chapters";
 import { createHud } from "./hud";
 import { createLabels } from "./labels";
 import { createPicker } from "./picking";
@@ -65,6 +66,8 @@ export function start(canvas: HTMLCanvasElement): StartResult {
     if (!infoEl.contains(e.target as Node)) setInfo(false);
   });
   addEventListener("keydown", (e) => e.key === "Escape" && setInfo(false));
+  const stepEl = document.getElementById("stage-step") as HTMLElement;
+  let lastStep = -1;
   const beatEl = document.getElementById("beat") as HTMLElement;
   let lastBeat = "";
   // theme: the page decides (auto / forced); the shaders map their colours with uLight
@@ -158,7 +161,19 @@ export function start(canvas: HTMLCanvasElement): StartResult {
     camera.updateMatrixWorld();
     tile.update();
     labels(S.tau, W, H);
-    setHud(Math.min(CHAPTERS - 1, Math.max(0, Math.floor(S.tau + 1e-6))));
+    const ch = Math.min(CHAPTERS - 1, Math.max(0, Math.floor(S.tau + 1e-6)));
+    setHud(ch);
+    if (ch !== lastStep) {
+      lastStep = ch;
+      const c = chapters[ch];
+      stepEl.replaceChildren();
+      const n = document.createElement("span");
+      n.className = "n";
+      n.textContent = `${String(ch + 1).padStart(2, "0")} / ${String(CHAPTERS).padStart(2, "0")}`;
+      const t = document.createElement("span");
+      t.textContent = c?.stage ?? "";
+      stepEl.append(n, t);
+    }
     updateMask();
     picker.refresh();
     const b = beatAt(S.tau);

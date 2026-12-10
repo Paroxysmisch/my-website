@@ -1,25 +1,21 @@
-# lane: Education | Research | Industry | Teaching. start/end: YYYY or YYYY-MM; end omitted = ongoing.
-- lane: Industry
+# start/end: YYYY or YYYY-MM; end omitted = ongoing.
+- org: "Fluidstack"
   role: "Forward Deployed Engineer"
-  org: "Fluidstack"
   start: "2025-07"
   end: "2025-12"
   description: "Deployed and managed large, production-scale Slurm/Kubernetes-based GPU data-centres used by leading machine learning laboratories. Also built software for automated deployment, monitoring and benchmarking in data-centre and HPC settings, and investigated model scaling across thousands of GPUs."
-- lane: Industry
-  role: "Field Consultant / SWE"
-  org: "Ab Initio Software"
+- org: "Ab Initio Software"
+  role: "Field Consultant / Software Engineer"
   start: "2023-10"
   end: "2024-09"
   description: "Implemented high-performance data-processing pipelines for clients, worked on Ab Initio's Google Cloud Platform Marketplace integration, and consulted on a wide range of issues."
-- lane: Research
+- org: "Google DeepMind"
   role: "Student Researcher"
-  org: "Google DeepMind"
   start: "2023-06"
   end: "2023-09"
-  description: "Explored how Randomized Positional Encodings improve length generalisation in Transformers. Tested a wide range of positional encoding schemes on Neural Algorithmic Reasoning tasks, natural language, fine-tuning and vision transformer workloads."
-- lane: Industry
+  description: "Explored how Randomized Positional Encodings improve length generalisation in Transformers, across a wide range of positional encoding schemes, on Neural Algorithmic Reasoning tasks, natural language, fine-tuning and vision transformer workloads."
+- org: "Speechmatics"
   role: "Software Engineer Intern"
-  org: "Speechmatics"
   start: "2022-07"
   end: "2022-09"
   description: "Helped develop a new speech recognition engine aiming for easier development, testing, parallelisation and performance, using C++20 coroutines, concepts, template metaprogramming and threading. Profiled the existing engine (CPU, memory, leaks) and worked on automated profiling."

@@ -1,0 +1,216 @@
+---
+/**
+ * "Why this PhD" charts, borrowed from the Glueball talk (github.com/Paroxysmisch/glueball-talk), redrawn as
+ * pixel charts. Values and sources are the ones the talk uses.
+ */
+const tokens = [
+  { y: "2024", v: 0.14 },
+  { y: "2025", v: 1.7 },
+  { y: "2026", v: 5.6 },
+  { y: "2027", v: 28.9 },
+  { y: "2028", v: 47.0 },
+  { y: "2029", v: 74.2 },
+  { y: "2030", v: 117.7 },
+];
+const tMax = 120;
+const fmt = (v: number) => (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toString());
+
+// x130 demand 2024 -> 2030 = power x4.5 · process node x2.3 · architecture & software x12.6 (log-additive)
+const parts = [
+  { k: "arch", n: "architecture & software", v: 130 / (4.5 * 2.3), c: "var(--accent)" },
+  { k: "node", n: "process node", v: 2.3, c: "var(--a)" },
+  { k: "pow", n: "more power", v: 4.5, c: "var(--teal)" },
+];
+const lnTot = Math.log(130);
+
+// FlashAttention: GPU launch -> ~70% of theoretical peak
+const fa = [
+  { gpu: "A100", fa: "FA2", yrs: 3.2 },
+  { gpu: "H100", fa: "FA3", yrs: 2.3 },
+  { gpu: "B200", fa: "FA4", yrs: 2.0 },
+];
+const faMax = 3.5;
+---
+<div class="why-charts">
+  <figure class="wc">
+    <figcaption>
+      <span class="wc-t">AI compute demand is exploding</span>
+      <span class="wc-s">AI tokens processed per month, worldwide (quadrillions)</span>
+    </figcaption>
+    <div class="cols" role="img" aria-label={`AI tokens per month: ${tokens.map((t) => `${t.y} ${fmt(t.v)} quadrillion`).join(", ")}. About 70 times more in five years.`}>
+      {tokens.map((t, i) => (
+        <div class="col" style={`--h:${Math.max(1.5, (t.v / tMax) * 100)}%`}>
+          <span class="val">{fmt(t.v)}</span>
+          <span class:list={["bar", { fut: i > 2 }]}></span>
+          <span class="yr">{t.y}</span>
+        </div>
+      ))}
+    </div>
+    <p class="wc-note"><strong>~×70</strong> in five years, mostly agentic workloads. Training too: Epoch AI projects over 100 models trained with more than 10^27 FLOP by 2030, from none today.</p>
+    <p class="src">Goldman Sachs Research (2026) · Epoch AI (2025)</p>
+  </figure>
+
+  <figure class="wc">
+    <figcaption>
+      <span class="wc-t">Architecture must deliver the rest</span>
+      <span class="wc-s">×130 more AI compute by 2030 (vs 2024), and where it can come from</span>
+    </figcaption>
+    <div class="stack" role="img" aria-label="130 times more compute: about 4.5 times from more power, 2.3 times from process nodes, and 13 times that must come from architecture and software.">
+      {[...parts].reverse().map((p) => (
+        <span class="seg" style={`--w:${(Math.log(p.v) / lnTot) * 100}%;--c:${p.c}`}></span>
+      ))}
+    </div>
+    <ul class="legend">
+      {[...parts].reverse().map((p) => (
+        <li style={`--c:${p.c}`}><span class="sw"></span><span class="lv">×{p.v < 10 ? p.v.toFixed(1) : Math.round(p.v)}</span> {p.n}</li>
+      ))}
+    </ul>
+    <p class="wc-note">Power infrastructure takes years to build and racks are already at their thermal limits: the biggest share has to come from <strong>new, more specialised architecture</strong>.</p>
+    <p class="src">AI 2027 compute forecast · IEA (2026) · TSMC roadmaps</p>
+  </figure>
+
+  <figure class="wc">
+    <figcaption>
+      <span class="wc-t">Software takes years to catch up</span>
+      <span class="wc-s">GPU launch → FlashAttention reaching ~70% of peak</span>
+    </figcaption>
+    <ul class="rows" role="img" aria-label={fa.map((r) => `${r.gpu}: ${r.yrs} years until ${r.fa}`).join("; ")}>
+      {fa.map((r) => (
+        <li>
+          <span class="gpu">{r.gpu}</span>
+          <span class="track"><span class="bar" style={`--w:${(r.yrs / faMax) * 100}%`}></span></span>
+          <span class="yrs">{r.yrs.toFixed(1)} yrs · {r.fa}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="src">NVIDIA launches · FlashAttention 1–4 papers</p>
+  </figure>
+</div>
+
+<style>
+  .why-charts {
+    display: grid;
+    gap: 34px;
+  }
+  .wc {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  figcaption {
+    display: grid;
+    gap: 2px;
+  }
+  .wc-t {
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .wc-s,
+  .src,
+  .wc-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .wc-note strong {
+    color: var(--text);
+  }
+  .src {
+    font-family: var(--font-mono);
+    color: var(--faint);
+    margin-top: -6px;
+  }
+  /* pixel blocks: bars are made of discrete cells */
+  .cols {
+    height: 170px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    align-items: end;
+  }
+  .col {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+  }
+  .col .bar {
+    align-self: end;
+    height: var(--h);
+    background: repeating-linear-gradient(to top, var(--accent) 0 8px, transparent 8px 10px);
+  }
+  .col .bar.fut {
+    background: repeating-linear-gradient(to top, color-mix(in srgb, var(--accent) 55%, transparent) 0 8px, transparent 8px 10px);
+  }
+  .col .val {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--h) + 26px);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text);
+  }
+  .col .yr {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 6px;
+  }
+  .stack {
+    display: flex;
+    gap: 3px;
+    height: 28px;
+  }
+  .seg {
+    width: var(--w);
+    background: repeating-linear-gradient(to right, var(--c) 0 8px, transparent 8px 10px);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend .sw {
+    width: 10px;
+    height: 10px;
+    background: var(--c);
+  }
+  .legend .lv {
+    font-family: var(--font-mono);
+    color: var(--c);
+  }
+  .rows {
+    display: grid;
+    gap: 10px;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr 7.4rem;
+    gap: 12px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .rows .track {
+    height: 14px;
+  }
+  .rows .bar {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    background: repeating-linear-gradient(to right, var(--peer) 0 8px, transparent 8px 10px);
+  }
+  .rows .yrs {
+    color: var(--muted);
+  }
+</style>

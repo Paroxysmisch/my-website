@@ -1,38 +1,24 @@
 ---
 import { getCollection } from "astro:content";
-import ChapterNote from "../components/ChapterNote.astro";
 import CopyButton from "../components/CopyButton.astro";
-import Spark from "../components/Spark.astro";
-import Meter from "../components/Meter.astro";
-import ResultChart from "../components/ResultChart.astro";
+import PixelIcon from "../components/PixelIcon.astro";
+import WhyCharts from "../components/WhyCharts.astro";
 import Layout from "../layouts/Layout.astro";
-import { education, experience, getStats, news, profile, research } from "../lib/data";
+import { education, experience, news, profile } from "../lib/data";
 import { loadPubs } from "../lib/pubs";
 
 const pubs = loadPubs();
 const projects = (await getCollection("projects")).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
-const { stats, source } = await getStats();
 
-const pubKeys = new Set(pubs.map((p) => p.key));
-const projectIds = new Set(projects.map((p) => p.id));
-for (const t of research) {
-  for (const k of t.relatedPubKeys)
-    if (!pubKeys.has(k)) throw new Error(`research.yaml: theme "${t.id}" references unknown pub "${k}"`);
-  for (const id of t.relatedProjectIds)
-    if (!projectIds.has(id)) throw new Error(`research.yaml: theme "${t.id}" references unknown project "${id}"`);
-}
-const totalItems = pubs.length + projects.length;
-
-const paragraphs = profile.bioMarkdown.trim().split(/\n\s*\n/);
-const fmtDate = (d: string) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const paras = (md: string) => md.trim().split(/\n\s*\n/);
+const why = paras(profile.whyMarkdown);
+const background = paras(profile.backgroundMarkdown);
 
 const railItems = [
   ["hero", "Intro"],
   ["about", "About"],
   ["research", "Research"],
-  ["projects", "Projects"],
+  ["projects", "Other projects"],
   ["education", "Education"],
   ["experience", "Experience"],
   ["news", "News"],
@@ -40,15 +26,8 @@ const railItems = [
 ] as const;
 // one distinct colour per station (no repeats, none black)
 const railColors = ["--teal", "--a", "--b", "--accent", "--ok", "--peer", "--yellow", "--red"];
-const nav = [
-  ["about", "About"],
-  ["research", "Research"],
-  ["projects", "Projects"],
-  ["education", "Education"],
-  ["experience", "Experience"],
-  ["news", "News"],
-  ["contact", "Contact"],
-] as const;
+const chipColors = ["--a", "--b", "--accent", "--ok", "--peer", "--teal", "--yellow", "--red"];
+const nav = railItems.slice(1);
 const year = new Date().getFullYear();
 const ym = (s: string) =>
   s.length === 4
@@ -56,13 +35,18 @@ const ym = (s: string) =>
     : new Date(`${s}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 const eduList = [...education].sort((a, b) => b.start.localeCompare(a.start));
 const roles = [...experience].sort((a, b) => b.start.localeCompare(a.start));
-const links = Object.entries({
-  GitHub: profile.links.github,
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (v: string) => (v.startsWith("/") ? `${base}${v}` : v);
+const social = [
+  profile.links.github && { label: "GitHub", href: profile.links.github, icon: "github" as const },
+  profile.links.linkedin && { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" as const },
+].filter(Boolean) as { label: string; href: string; icon: "github" | "linkedin" }[];
+const extraLinks = Object.entries({
   "Google Scholar": profile.links.scholar,
   ORCID: profile.links.orcid,
-  LinkedIn: profile.links.linkedin,
   "CV (PDF)": profile.links.cv,
-}).filter(([, v]) => v).map(([k, v]) => [k, (v as string).startsWith("/") ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}${v}` : v]) as [string, string][];
+}).filter(([, v]) => v).map(([k, v]) => [k, url(v as string)]) as [string, string][];
+const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
 ---
 <Layout title={`${profile.name} — ${profile.title}`} description={profile.tagline} scene>
   <header class="site-header">
@@ -103,6 +87,7 @@ const links = Object.entries({
     <canvas id="scene"></canvas>
     <div class="scrim"></div>
     <div class="labels"></div>
+    <p id="stage-step" class="stage-step"></p>
     <div id="hud"></div>
   </div>
   <div id="info">
@@ -125,83 +110,84 @@ const links = Object.entries({
   <main id="main">
     <section id="hero" class="chapter hero" data-chapter="0" aria-labelledby="name">
       <div class="col">
-        <ChapterNote index={0} part="kicker" />
         <h1 id="name" class="rv">{profile.name}</h1>
         <p class="lead rv">{profile.tagline}</p>
-        <p class="meta rv">{profile.title} · {profile.affiliation}</p>
         <ul class="links-row rv">
-          {links.map(([label, href]) => <li><a href={href}><span class="arrow">{label}</span></a></li>)}
+          {social.map((l) => (
+            <li><a href={l.href} class="icon-link"><PixelIcon name={l.icon} /><span>{l.label}</span></a></li>
+          ))}
+          {extraLinks.map(([label, href]) => <li><a href={href}><span class="arrow">{label}</span></a></li>)}
+          <li><a href="#contact" class="icon-link cta"><PixelIcon name="mail" /><span>Contact</span></a></li>
         </ul>
-        <ChapterNote index={0} part="caption" />
         <p class="scroll-hint rv" aria-hidden="true">scroll ↓</p>
       </div>
     </section>
 
     <section id="about" class="chapter" data-chapter="1" aria-labelledby="about-h">
       <div class="col">
-        <ChapterNote index={1} part="kicker" />
         <h2 id="about-h" class="rv">About</h2>
-        <ChapterNote index={1} part="caption" />
         <div class="prose">
-          {paragraphs.map((p) => <p class="rv">{p}</p>)}
+          <p class="rv">{why[0]}</p>
         </div>
+        <div class="rv"><WhyCharts /></div>
+        <div class="prose">
+          {why.slice(1).map((p) => <p class="rv">{p}</p>)}
+        </div>
+        <ol class="spectrum rv" aria-label="The software–hardware spectrum my PhD automates">
+          <li style="--c: var(--a)"><span class="k">software</span><strong>Algorithms &amp; kernels</strong><span>optimised and formally verified by agents</span></li>
+          <li style="--c: var(--peer)"><strong>Compiler infrastructure</strong><span>for new hardware features</span></li>
+          <li style="--c: var(--accent)"><span class="k">hardware</span><strong>Hardware design</strong><span>learned performance models &amp; DSE</span></li>
+        </ol>
+        <h3 class="sub-h rv">Background</h3>
+        <div class="prose">
+          {background.map((p) => <p class="rv">{p}</p>)}
+        </div>
+        {profile.skills.length > 0 && (
+          <ul class="chips rv" aria-label="Skills">
+            {profile.skills.map((t, i) => <li style={`--c: var(${chipColors[i % chipColors.length]})`}>{t}</li>)}
+          </ul>
+        )}
         <dl class="facts rv">
-          <div><dt>Affiliation</dt><dd>{profile.affiliation}</dd></div>
+          <div><dt>Group</dt><dd>{profile.affiliation}</dd></div>
+          {profile.supervisor && <div><dt>Supervisor</dt><dd>{profile.supervisor}</dd></div>}
           {profile.advisor && <div><dt>Advisor</dt><dd>{profile.advisor}</dd></div>}
         </dl>
-        <div class="stats rv">
-          <dl class="stat-nums">
-            <div><dt>papers</dt><dd>{stats.papers}</dd></div>
-            <div><dt>citations</dt><dd>{stats.citations}</dd></div>
-            <div><dt>h-index</dt><dd>{stats.hIndex}</dd></div>
-          </dl>
-          <Spark
-            title="citations per year"
-            unit="citations"
-            data={stats.citationsByYear.slice(-8).map((c) => ({ label: String(c.year), value: c.count }))}
-          />
-          <p class="meta">source: {source}</p>
-        </div>
       </div>
     </section>
 
     <section id="research" class="chapter" data-chapter="2" aria-labelledby="research-h">
       <div class="col">
-        <ChapterNote index={2} part="kicker" />
         <h2 id="research-h" class="rv">Research</h2>
-        <ChapterNote index={2} part="caption" />
         <div class="list">
-          {research.map((t) => {
-            const papers = t.relatedPubKeys.length;
-            const projs = t.relatedProjectIds.length;
-            return (
-              <article class="item">
-                <h3 class="rv">{t.title}</h3>
-                <p class="rv">{t.summary}</p>
-                <div class="rv"><Meter label={`${t.title}: papers and projects`} value={papers + projs} max={totalItems} /></div>
-                <p class="meta rv">{plural(papers, "paper")} · {plural(projs, "project")}</p>
-              </article>
-            );
-          })}
+          {pubs.map((p) => (
+            <article class="item paper">
+              <p class="venue-row rv">
+                <span class="venue-chip">{p.venue}</span>
+                {p.status && <span class:list={["status", p.status.replace(/\s+/g, "-")]}>{p.status}</span>}
+              </p>
+              <h3 class="rv">{p.title}</h3>
+              {p.summary && <p class="rv">{p.summary}</p>}
+              <div class="links-row rv">
+                {p.pdf && <a href={p.pdf}><span class="arrow">paper</span></a>}
+                {p.talk && <a href={p.talk}><span class="arrow">talk</span></a>}
+                {p.code && <a href={p.code}><span class="arrow">code</span></a>}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
     <section id="projects" class="chapter" data-chapter="3" aria-labelledby="projects-h">
       <div class="col">
-        <ChapterNote index={3} part="kicker" />
-        <h2 id="projects-h" class="rv">Projects</h2>
-        <ChapterNote index={3} part="caption" />
+        <h2 id="projects-h" class="rv">Other projects</h2>
         <div class="list">
           {projects.map((p) => (
             <article class="item">
-              {(p.data.context ?? p.data.year) && <p class="meta rv">{p.data.context ?? p.data.year}</p>}
               <h3 class="rv">{p.data.title}</h3>
               <p class="rv">{p.data.summary}</p>
-              {p.data.result && <div class="rv"><ResultChart {...p.data.result} /></div>}
-              <div class="tags rv">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
               <div class="links-row rv">
-                {p.data.links.paper && <a href={p.data.links.paper}><span class="arrow">paper</span></a>}
+                {p.data.links.paper && <a href={p.data.links.paper}><span class="arrow">report</span></a>}
                 {p.data.links.code && <a href={p.data.links.code}><span class="arrow">code</span></a>}
                 {p.data.links.demo && <a href={p.data.links.demo}><span class="arrow">demo</span></a>}
               </div>
@@ -213,40 +199,47 @@ const links = Object.entries({
 
     <section id="education" class="chapter" data-chapter="4" aria-labelledby="edu-h">
       <div class="col">
-        <ChapterNote index={4} part="kicker" />
         <h2 id="edu-h" class="rv">Education</h2>
-        <ChapterNote index={4} part="caption" />
+        {profile.interests.length > 0 && (
+          <div class="interests rv">
+            <p class="meta">research interests</p>
+            <ul class="chips">
+              {profile.interests.map((t, i) => <li style={`--c: var(${chipColors[i % chipColors.length]})`}>{t}</li>)}
+            </ul>
+          </div>
+        )}
         <ol class="list">
           {eduList.map((e) => (
             <li class="role">
-              <span class="when rv">{ym(e.start)} – {e.end ? ym(e.end) : "present"}</span>
-              <h3 class="rv">{e.degree} <span class="org">· {e.org}</span></h3>
-              {e.grade && <span class="lane rv">{e.grade}</span>}
-              <p class="rv">{e.description}</p>
+              <div class="side rv">
+                <span class="when">{ym(e.start)} – {e.end ? ym(e.end) : "present"}</span>
+                {e.grade && <span class="grade">{e.grade}</span>}
+              </div>
+              <div class="main">
+                <h3 class="rv">{e.degree}</h3>
+                <p class="sub rv">{e.org}</p>
+                {e.description && <p class="desc rv">{e.description}</p>}
+              </div>
             </li>
           ))}
         </ol>
-        {profile.interests.length > 0 && (
-          <div class="rv">
-            <p class="meta">interests</p>
-            <div class="tags">{profile.interests.map((t) => <span class="tag">{t}</span>)}</div>
-          </div>
-        )}
       </div>
     </section>
 
     <section id="experience" class="chapter" data-chapter="5" aria-labelledby="exp-h">
       <div class="col">
-        <ChapterNote index={5} part="kicker" />
         <h2 id="exp-h" class="rv">Experience</h2>
-        <ChapterNote index={5} part="caption" />
         <ol class="list">
           {roles.map((r) => (
             <li class="role">
-              <span class="when rv">{ym(r.start)} – {r.end ? ym(r.end) : "present"}</span>
-              <h3 class="rv">{r.role} <span class="org">· {r.org}</span></h3>
-              <span class="lane rv">{r.lane.toLowerCase()}</span>
-              <p class="rv">{r.description}</p>
+              <div class="side rv">
+                <span class="when">{ym(r.start)} – {r.end ? ym(r.end) : "present"}</span>
+              </div>
+              <div class="main">
+                <h3 class="rv">{r.org}</h3>
+                <p class="sub rv">{r.role}</p>
+                <p class="desc rv">{r.description}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -255,14 +248,12 @@ const links = Object.entries({
 
     <section id="news" class="chapter" data-chapter="6" aria-labelledby="news-h">
       <div class="col">
-        <ChapterNote index={6} part="kicker" />
         <h2 id="news-h" class="rv">News, talks &amp; awards</h2>
-        <ChapterNote index={6} part="caption" />
         <ul class="news">
-          {news.slice(0, 8).map((n) => (
+          {news.map((n, i) => (
             <li>
-              {n.date ? <time class="rv" datetime={n.date}>{fmtDate(n.date)}</time> : <span class="rv when-label">{n.label ?? "award"}</span>}
-              <span class="rv">{n.text}{n.link && <> <a href={n.link}>link</a></>}</span>
+              <span class="rv news-chip" style={`--c: var(${chipColors[(i * 3) % chipColors.length]})`}>{n.label}</span>
+              <span class="rv">{n.text}{n.link && <> <a href={n.link}><span class="arrow">{n.linkText ?? "link"}</span></a></>}</span>
             </li>
           ))}
         </ul>
@@ -271,14 +262,15 @@ const links = Object.entries({
 
     <section id="contact" class="chapter" data-chapter="7" aria-labelledby="contact-h">
       <div class="col">
-        <ChapterNote index={7} part="kicker" />
         <h2 id="contact-h" class="rv">Contact</h2>
-        <ChapterNote index={7} part="caption" />
-        <p class="rv"><a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-        {profile.emailAlt && <p class="rv meta">or <a href={`mailto:${profile.emailAlt}`}>{profile.emailAlt}</a></p>}
-        <div class="rv"><CopyButton text={profile.email} label="Copy email" /></div>
-        <ul class="links-row rv">
-          {links.map(([label, href]) => <li><a href={href}><span class="arrow">{label}</span></a></li>)}
+        <p class="rv contact-lead">The best way to reach me is by email:</p>
+        <ul class="emails">
+          {emails.map((e) => (
+            <li class="rv">
+              <a class="mail" href={`mailto:${e}`}>{e}</a>
+              <CopyButton text={e} label="copy" />
+            </li>
+          ))}
         </ul>
       </div>
     </section>
