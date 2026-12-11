@@ -6,21 +6,25 @@ const SEL =
 
 function burst(x: number, y: number, color: string) {
   const host = document.createElement("div");
+  host.setAttribute("aria-hidden", "true");
   host.className = "px-burst";
   host.style.left = `${x}px`;
   host.style.top = `${y}px`;
   host.style.color = color;
   const n = 8;
+  const frag = document.createDocumentFragment();
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
     const r = 16 + Math.random() * 14;
     const p = document.createElement("i");
     p.style.setProperty("--dx", `${Math.round(Math.cos(a) * r)}px`);
     p.style.setProperty("--dy", `${Math.round(Math.sin(a) * r)}px`);
-    host.appendChild(p);
+    frag.appendChild(p);
   }
+  host.appendChild(frag);
   document.body.appendChild(host);
-  setTimeout(() => host.remove(), 520);
+  host.addEventListener("animationend", () => host.remove(), { once: true });
+  setTimeout(() => host.remove(), 700);
 }
 
 if (!reduce) {
