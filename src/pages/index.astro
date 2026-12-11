@@ -26,6 +26,9 @@ const railItems = [
 // one distinct colour per station (no repeats, none black)
 const railColors = ["--teal", "--a", "--b", "--accent", "--ok", "--peer", "--yellow", "--red"];
 const chipColors = ["--a", "--b", "--accent", "--ok", "--peer", "--teal", "--yellow", "--red"];
+// news chips are coloured per label (every "paper" chip shares a colour); distinct labels get distinct colours
+const newsLabels = [...new Set(news.map((n) => n.label.toLowerCase()))];
+const newsColor = (label: string) => chipColors[(newsLabels.indexOf(label.toLowerCase()) * 3) % chipColors.length];
 const nav = railItems.slice(1);
 const year = new Date().getFullYear();
 const ym = (s: string) =>
@@ -247,9 +250,9 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
       <div class="col">
         <h2 id="news-h" class="rv">News, talks &amp; awards</h2>
         <ul class="news">
-          {news.map((n, i) => (
+          {news.map((n) => (
             <li>
-              <span class="rv news-chip" style={`--c: var(${chipColors[(i * 3) % chipColors.length]})`}>{n.label}</span>
+              <span class="rv news-chip" style={`--c: var(${newsColor(n.label)})`}>{n.label}</span>
               <span class="rv">{n.text}{n.link && <> <a href={n.link}><span class="arrow">{n.linkText ?? "link"}</span></a></>}</span>
             </li>
           ))}
