@@ -18,4 +18,6 @@
   org: "Queen Elizabeth's School"
   start: "2013"
   end: "2020"
-  grade: "A-level: A*, A*, A*, A* · AS-level: A, A, A, A, A"
+  grade:
+    - "A-level: A*, A*, A*, A*"
+    - "AS-level: A, A, A, A, A"

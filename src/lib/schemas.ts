@@ -41,7 +41,8 @@ export const educationSchema = z.array(
     org: z.string(),
     start: ym,
     end: ym.optional(),
-    grade: z.string().optional(),
+    /** one line, or a list shown one per line */
+    grade: z.union([z.string(), z.array(z.string())]).optional(),
     description: z.string().optional(),
   }),
 );

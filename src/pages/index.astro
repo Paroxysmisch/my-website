@@ -210,7 +210,7 @@ const emails = [profile.email, profile.emailAlt].filter(Boolean) as string[];
             <li class="role">
               <div class="side rv">
                 <span class="when">{ym(e.start)} – {e.end ? ym(e.end) : "present"}</span>
-                {e.grade && <span class="grade">{e.grade}</span>}
+                {e.grade && [e.grade].flat().map((g) => <span class="grade">{g}</span>)}
               </div>
               <div class="main">
                 <h3 class="rv">{e.degree}</h3>
