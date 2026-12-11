@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+page.on("pageerror", (e) => console.log("[pageerror]", e.message));
+await page.goto("http://localhost:4322/?theme=dark", { waitUntil: "load" });
+await new Promise((r) => setTimeout(r, 800));
+await page.tap(".menu-mobile summary"); await new Promise((r) => setTimeout(r, 60));
+console.log(await page.evaluate(() => `open=${(document.querySelector(".menu-mobile") as HTMLDetailsElement).open} navAnim=${getComputedStyle(document.querySelector(".menu-mobile nav")!).animationName} itemAnim=${getComputedStyle(document.querySelector(".menu-mobile nav a")!).animationName} bursts=${document.querySelectorAll(".px-burst").length} label=${getComputedStyle(document.querySelector(".mm-close")!).display}`));
+await page.tap("main h1"); await new Promise((r) => setTimeout(r, 200));
+console.log(await page.evaluate(() => `afterOutsideTap open=${(document.querySelector(".menu-mobile") as HTMLDetailsElement).open}`));
+await browser.close();

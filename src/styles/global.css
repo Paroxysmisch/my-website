@@ -1642,3 +1642,248 @@ html.hero-name .brand {
     display: block;
   }
 }
+
+/* ═════════════ satisfying hover / press feedback ═════════════ */
+/* Pixel buttons lift up-left onto a hard pixel shadow on hover and press down flat when clicked. */
+.links-row a,
+.theme-btn,
+#info-btn,
+.pager a {
+  --pxc: var(--line-strong);
+  --ring:
+    0 -2px 0 0 var(--pxc), 0 2px 0 0 var(--pxc), -2px 0 0 0 var(--pxc), 2px 0 0 0 var(--pxc);
+  box-shadow: var(--ring), 0 0 0 0 transparent;
+  transition:
+    transform 0.16s steps(3, end),
+    box-shadow 0.16s steps(3, end),
+    color 0.15s,
+    background-color 0.15s;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .links-row a:hover,
+  .theme-btn:hover,
+  #info-btn:hover,
+  .pager a:hover {
+    --pxc: var(--accent);
+    color: var(--accent);
+    transform: translate(-2px, -2px);
+    box-shadow:
+      var(--ring),
+      4px 4px 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+.links-row a:active,
+.theme-btn:active,
+#info-btn:active,
+.pager a:active {
+  --pxc: var(--accent);
+  color: var(--accent);
+  transform: translate(1px, 1px);
+  box-shadow: var(--ring), 0 0 0 0 transparent;
+  transition-duration: 0.04s;
+}
+.links-row a.cta {
+  --pxc: var(--accent);
+}
+@media (hover: hover) {
+  .links-row a.cta:hover {
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-2));
+  }
+}
+/* icons hop on hover */
+@keyframes px-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .links-row a:hover .px-icon,
+  .theme-btn:hover svg,
+  .pager a:hover svg {
+    animation: px-hop 0.32s steps(3, end);
+  }
+  .pager a[rel="next"]:hover svg {
+    animation: none;
+    transform: translateX(3px);
+  }
+  .pager a[rel="prev"]:hover svg {
+    animation: none;
+    transform: translateX(-3px);
+  }
+}
+.pager svg {
+  transition: transform 0.15s steps(2, end);
+}
+
+/* dashed copy button: corner handles grow on hover, everything presses in on click */
+.btn {
+  transition:
+    transform 0.16s steps(3, end),
+    background-size 0.16s steps(3, end),
+    border-color 0.15s,
+    color 0.15s;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-1px, -2px);
+    background-size: 7px 7px;
+  }
+}
+.btn:active {
+  transform: translate(0, 1px) scale(0.97);
+  transition-duration: 0.04s;
+}
+
+/* railway stations: press */
+.rail a:active .dot {
+  transform: scale(0.85);
+  transition-duration: 0.04s;
+}
+
+/* pixel burst spawned on click (src/scripts/fx.ts) */
+.px-burst {
+  position: fixed;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.px-burst i {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  animation: px-burst 0.5s steps(6, end) forwards;
+}
+@keyframes px-burst {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+/* ═════════════ mobile menu: burger → close, panel pops open, items cascade in ═════════════ */
+@media (max-width: 1024px) {
+  .menu-mobile summary {
+    gap: 9px;
+    transition: color 0.15s;
+  }
+  .menu-mobile[open] summary {
+    color: var(--accent);
+  }
+  .mm-close {
+    display: none;
+  }
+  .menu-mobile[open] .mm-open {
+    display: none;
+  }
+  .menu-mobile[open] .mm-close {
+    display: inline;
+  }
+  .mm-burger {
+    position: relative;
+    width: 14px;
+    height: 12px;
+  }
+  .mm-burger i {
+    position: absolute;
+    left: 0;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 0.18s steps(3, end),
+      opacity 0.12s;
+  }
+  .mm-burger i:nth-child(1) {
+    top: 0;
+  }
+  .mm-burger i:nth-child(2) {
+    top: 5px;
+  }
+  .mm-burger i:nth-child(3) {
+    top: 10px;
+  }
+  .menu-mobile[open] .mm-burger i:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-mobile[open] .mm-burger i:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-mobile[open] .mm-burger i:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  .menu-mobile summary:active {
+    transform: translateY(1px);
+  }
+  .menu-mobile nav a {
+    gap: 10px;
+    transition:
+      transform 0.14s steps(2, end),
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .mm-n {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    color: var(--c, var(--accent));
+  }
+  .menu-mobile nav a:hover,
+  .menu-mobile nav a:focus-visible {
+    transform: translateX(4px);
+    background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent);
+    color: var(--text);
+  }
+  .menu-mobile nav a:active {
+    transform: translateX(2px) scale(0.98);
+    background: color-mix(in srgb, var(--c, var(--accent)) 22%, transparent);
+    transition-duration: 0.04s;
+  }
+  .menu-theme:active {
+    transform: scale(0.98);
+  }
+}
+@media (max-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .menu-mobile[open] nav {
+    transform-origin: top right;
+    animation: mm-pop 0.2s steps(4, end) both;
+  }
+  .menu-mobile[open] nav > * {
+    animation: mm-item 0.22s steps(4, end) both;
+    animation-delay: calc(60ms + var(--i, 0) * 30ms);
+  }
+}
+@keyframes mm-pop {
+  from {
+    transform: scale(0.6, 0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes mm-item {
+  from {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
